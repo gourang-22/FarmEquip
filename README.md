@@ -12,8 +12,7 @@ Built for the **PromptWars × 7Blocks** hackathon.
 
 ## Visual Showcase & Product Demo
 
-<!-- Drag & drop Final Video.mov (or a <10 MB MP4 for free GitHub accounts) directly into this section in GitHub's web README editor to embed an inline video player -->
-<video src="Final%20Video.mov" controls muted width="100%"></video>
+> **Demo Video:** [Watch the Full FarmEquip Demonstration Video on Google Drive](https://drive.google.com/file/d/1kkSfCjetlEMTkGT65r7YhCf8YI4aflx2/view?usp=drive_link)
 
 ### Core Platform Screenshots
 
