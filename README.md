@@ -12,7 +12,9 @@ Built for the **PromptWars × 7Blocks** hackathon.
 
 ## Visual Showcase & Product Demo
 
-> **Full 1080p Walkthrough Video (`05:03` · 8 Chapters):** Recorded locally as `FarmEquip-Full-Demo.mp4` (`171.86 MB`, above GitHub's `100 MB` Git push limit). Attach it to [GitHub Releases](https://github.com/gourang-22/FarmEquip/releases) or link a hosted video URL below for judges to stream directly.
+> **Full Product Walkthrough Video (`05:03` · 8 Chapters · 30 FPS):**
+> - **Watch / View in Repository:** [`docs/demo/FarmEquip-Full-Demo.webm`](docs/demo/FarmEquip-Full-Demo.webm) (`12.58 MB`, 720p WebM)
+> - **Direct Download Link:** [Download FarmEquip-Full-Demo.webm](https://github.com/gourang-22/FarmEquip/raw/main/docs/demo/FarmEquip-Full-Demo.webm)
 
 ### Core Platform Screenshots
 
