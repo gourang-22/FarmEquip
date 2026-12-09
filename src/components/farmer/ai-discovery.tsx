@@ -632,7 +632,7 @@ export function AiDiscovery({
                     <input
                       type="number"
                       min="1"
-                      step="50"
+                      step="1"
                       value={budget}
                       placeholder="2000"
                       onChange={(e) => setBudget(e.target.value)}
