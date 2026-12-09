@@ -12,18 +12,8 @@ Built for the **PromptWars × 7Blocks** hackathon.
 
 ## Visual Showcase & Product Demo
 
-> **Final Demonstration Video (`Final Video.mov` · `74.66 MB`):**
-> - **View in Repository:** [`Final Video.mov`](Final%20Video.mov)
-> - **Direct Download:** [Download Final Video.mov](https://github.com/gourang-22/FarmEquip/raw/main/Final%20Video.mov)
->
-> **Full Product Walkthrough Video (`05:03` · 1920×1080 @ 30 FPS · Split into 4 Uncompressed Chapter Parts):**
->
-> | Part | Chapters Covered | Duration & Size | View / Download |
-> | :--- | :--- | :---: | :--- |
-> | **Part 1** | Intro, Landing, Walkthrough & Auth Demo Banner (`Ch 1–2`) | `01:10` · `36.8 MB` | [View](docs/demo/FarmEquip-Part1-Intro-Auth.mp4) · [Download MP4](https://github.com/gourang-22/FarmEquip/raw/main/docs/demo/FarmEquip-Part1-Intro-Auth.mp4) |
-> | **Part 2** | Farmer Dashboard, Discovery, Calendar, Calculator & Compare (`Ch 3`) | `01:10` · `42.3 MB` | [View](docs/demo/FarmEquip-Part2-Farmer-Portal.mp4) · [Download MP4](https://github.com/gourang-22/FarmEquip/raw/main/docs/demo/FarmEquip-Part2-Farmer-Portal.mp4) |
-> | **Part 3** | Gemini AI Search, Voice Controls, Suitability & Owner Portal (`Ch 4–5`) | `01:34` · `51.6 MB` | [View](docs/demo/FarmEquip-Part3-AI-And-Owner-Portal.mp4) · [Download MP4](https://github.com/gourang-22/FarmEquip/raw/main/docs/demo/FarmEquip-Part3-AI-And-Owner-Portal.mp4) |
-> | **Part 4** | End-to-End Booking Trust, HI/MR UI, Impact, Mobile & Closing (`Ch 6–8`) | `01:09` · `40.2 MB` | [View](docs/demo/FarmEquip-Part4-Trust-Multilingual-Closing.mp4) · [Download MP4](https://github.com/gourang-22/FarmEquip/raw/main/docs/demo/FarmEquip-Part4-Trust-Multilingual-Closing.mp4) |
+<!-- Drag & drop Final Video.mov (or a <10 MB MP4 for free GitHub accounts) directly into this section in GitHub's web README editor to embed an inline video player -->
+<video src="Final%20Video.mov" controls muted width="100%"></video>
 
 ### Core Platform Screenshots
 
