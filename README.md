@@ -12,6 +12,10 @@ Built for the **PromptWars × 7Blocks** hackathon.
 
 ## Visual Showcase & Product Demo
 
+> **Final Demonstration Video (`Final Video.mov` · `74.66 MB`):**
+> - **View in Repository:** [`Final Video.mov`](Final%20Video.mov)
+> - **Direct Download:** [Download Final Video.mov](https://github.com/gourang-22/FarmEquip/raw/main/Final%20Video.mov)
+>
 > **Full Product Walkthrough Video (`05:03` · 1920×1080 @ 30 FPS · Split into 4 Uncompressed Chapter Parts):**
 >
 > | Part | Chapters Covered | Duration & Size | View / Download |
