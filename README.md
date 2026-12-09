@@ -6,6 +6,73 @@ FarmEquip is a community agricultural equipment rental marketplace that connects
 
 Built for the **PromptWars × 7Blocks** hackathon.
 
+![FarmEquip Landing Page Hero](docs/screenshots/01-landing-page-hero.png)
+
+---
+
+## Visual Showcase & Product Demo
+
+> **Full 1080p Walkthrough Video (`05:03` · 8 Chapters):** Recorded locally as `FarmEquip-Full-Demo.mp4` (`171.86 MB`, above GitHub's `100 MB` Git push limit). Attach it to [GitHub Releases](https://github.com/gourang-22/FarmEquip/releases) or link a hosted video URL below for judges to stream directly.
+
+### Core Platform Screenshots
+
+| Onboarding & Demo Access | Farmer Dashboard |
+| :---: | :---: |
+| ![Authentication & Demo Access](docs/screenshots/03-authentication-and-demo-access.png) | ![Farmer Dashboard](docs/screenshots/04-farmer-dashboard.png) |
+| **Prominent above-the-fold Farmer & Owner demo banner** | **Farmer Dashboard with nearby equipment & spend overview** |
+
+| Equipment Discovery & Filters | Equipment Details & Cost Calculator |
+| :---: | :---: |
+| ![Equipment Discovery & Filters](docs/screenshots/05-equipment-discovery-and-filters.png) | ![Rental Cost Calculator](docs/screenshots/09-rental-cost-calculator.png) |
+| **Category, locality, budget & availability filters** | **Transparent INR quote breakdown (rate, delivery, operator, deposit)** |
+
+| Gemini AI Natural-Language Search (Hindi) | Suitability Assistant & Smart Alternatives |
+| :---: | :---: |
+| ![Natural-Language Search](docs/screenshots/11-natural-language-search.png) | ![Smart Equipment Recommendations](docs/screenshots/13-smart-equipment-recommendations.png) |
+| **Hindi query interpreted into editable marketplace filter chips** | **Grounded recommendations with missing-detail notes & alternatives** |
+
+| Equipment Owner Dashboard | Earnings & Utilization Analytics |
+| :---: | :---: |
+| ![Owner Dashboard](docs/screenshots/14-owner-dashboard.png) | ![Earnings Analytics](docs/screenshots/17-earnings-analytics.png) |
+| **Shared Baramati owner business workspace** | **Completed rental revenue & 30-day fleet utilization metrics** |
+
+| हिन्दी (Hindi) Interface | मराठी (Marathi) Interface |
+| :---: | :---: |
+| ![Hindi Interface](docs/screenshots/20-hindi-interface.png) | ![Marathi Interface](docs/screenshots/21-marathi-interface.png) |
+| **Natural agricultural Hindi with preserved listing titles** | **Natural agricultural Marathi with Devanagari typography rules** |
+
+<details>
+<summary><strong>View all 22 presentation screenshots &amp; 8-chapter video timeline</strong></summary>
+
+#### Additional Screens (`docs/screenshots/`)
+
+| Screen | Preview | Screen | Preview |
+| :--- | :---: | :--- | :---: |
+| `02` Equipment Categories | ![Categories](docs/screenshots/02-equipment-categories.png) | `06` Equipment Details | ![Details](docs/screenshots/06-equipment-details.png) |
+| `07` Side-by-Side Comparison | ![Comparison](docs/screenshots/07-equipment-comparison.png) | `08` Availability Calendar | ![Calendar](docs/screenshots/08-availability-calendar.png) |
+| `10` Booking Confirmation | ![Booking](docs/screenshots/10-booking-workflow.png) | `12` Regional Voice Controls | ![Voice](docs/screenshots/12-regional-language-voice-search.png) |
+| `15` Fleet Listing Management | ![Fleet](docs/screenshots/15-equipment-listing-management.png) | `16` Rental Request Queue | ![Requests](docs/screenshots/16-rental-request-management.png) |
+| `18` Machine Utilization | ![Utilization](docs/screenshots/18-equipment-utilization-analytics.png) | `19` Community Impact Preview | ![Impact](docs/screenshots/19-community-impact-dashboard.png) |
+
+| `22` Mobile Responsive Interface (`390 × 844`) |
+| :---: |
+| <img src="docs/screenshots/22-mobile-responsive-interface.png" alt="Mobile Responsive Interface" width="320" /> |
+
+#### 8-Chapter Video Walkthrough (`05:03`, 1920×1080 @ 30 FPS)
+
+| Chapter | Timestamps | Highlights |
+| :--- | :---: | :--- |
+| **1. Introduction** | `00:00 – 00:55` | Hero landing, 6 categories, interactive Farmer/Owner walkthrough, demo entry cards |
+| **2. Authentication** | `00:55 – 01:10` | Role selection & prominent `"Experience FarmEquip — No account required"` banner |
+| **3. Farmer Experience** | `01:10 – 02:20` | Dashboard, filters, details, calendar, calculator, booking, comparison, notifications, reviews, profile |
+| **4. Smart Innovation** | `02:20 – 02:55` | Live Hindi Gemini search, EN/HI/MR voice controls, Suitability Assistant & Smart Alternatives |
+| **5. Owner Experience** | `02:55 – 03:55` | Dashboard, fleet inventory, wizard + WebP upload, calendar, requests, history, analytics, reviews |
+| **6. End-to-End Booking & Trust** | `03:55 – 04:24` | Owner acceptance → Farmer `Accepted` status + post-acceptance contact reveal + slot locking |
+| **7. Accessibility & Impact** | `04:24 – 04:48` | Hindi & Marathi UI switching, Community Impact Preview, mobile responsive showcase |
+| **8. Closing** | `04:48 – 05:03` | Return to hero + *"FarmEquip — Making essential farming equipment accessible, affordable and community-driven."* |
+
+</details>
+
 ---
 
 ## Problem Statement
