@@ -1,0 +1,1328 @@
+.farmApp {
+  --border: #dcded3;
+  --green: #263f2e;
+  --mute: #5d685f;
+  --sheet: #fffef9;
+  min-height: 100vh;
+  background: #f6f6ef;
+  color: #202c23;
+  font-family: var(--sans);
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  transition: grid-template-columns 0.22s;
+}
+.farmApp.narrow {
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+.farmSide {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 15px;
+  background: #fcfcf6;
+  border-right: 1px solid var(--border);
+  overflow: auto;
+}
+.farmSide > .brand {
+  margin: 0 8px 35px;
+}
+.farmSide nav,
+.mobileFarmNav nav {
+  display: grid;
+  gap: 4px;
+}
+.farmSide nav a,
+.mobileFarmNav nav a,
+.sideBottom button,
+.sideBottom .demoMark {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  min-height: 43px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.farmSide svg {
+  flex-shrink: 0;
+}
+.farmSide nav a,
+.mobileFarmNav nav a {
+  color: #526056;
+  border-left: 2px solid transparent;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.farmSide nav a[aria-current],
+.mobileFarmNav nav a[aria-current] {
+  background: #e4ebdc;
+  border-color: #496844;
+  color: #233e29;
+}
+.farmSide nav a:hover,
+.sideBottom button:hover {
+  background: #edf0e6;
+}
+.sideBottom {
+  margin-top: auto;
+  padding-top: 25px;
+}
+.demoMark {
+  color: #5d6d47;
+}
+.narrow .farmSide span,
+.narrow .farmSide .brand {
+  font-size: 0;
+  gap: 0;
+}
+.narrow .farmSide .brand {
+  margin-left: 4px;
+}
+.narrow .farmSide nav a span,
+.narrow .sideBottom span span,
+.narrow .sideBottom button span {
+  display: none;
+}
+.farmBody {
+  min-width: 0;
+}
+.farmTop {
+  height: 71px;
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  padding: 0 clamp(18px, 3.2vw, 58px);
+  border-bottom: 1px solid var(--border);
+  background: #fbfbf4;
+  position: relative;
+  z-index: 5;
+}
+.globalSearch,
+.marketSearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f2f3eb;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 12px;
+}
+.globalSearch {
+  margin-right: auto;
+  width: min(36%, 400px);
+}
+.globalSearch input,
+.marketSearch input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font: 14px var(--sans);
+  padding: 2px;
+}
+.locationLink,
+.langLink,
+.farmActions,
+.farmDrop summary,
+.farmSectionHead a,
+.resultBar,
+.farmBtn,
+.machineMeta,
+.machineMeta span,
+.machineText p,
+.machineFoot,
+.compareTray,
+.bookingLine,
+.pagination,
+.pagination a,
+.marketBar,
+.farmCheck,
+.farmTabs,
+.chips,
+.chips a,
+.monthNav,
+.calLegend,
+.thumbs,
+.verified {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.locationLink,
+.langLink {
+  font-size: 13px;
+  font-weight: 600;
+}
+.farmDrop {
+  position: relative;
+}
+.farmDrop summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 42px;
+  position: relative;
+}
+.farmDrop summary::-webkit-details-marker {
+  display: none;
+}
+.farmDrop summary b {
+  position: absolute;
+  top: -2px;
+  right: -9px;
+  background: #536b40;
+  color: white;
+  border-radius: 15px;
+  padding: 0 4px;
+  font-size: 10px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  background: #e3e7d7;
+  border: 1px solid #c7ceb9;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 600;
+}
+.farmDrop section {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: 235px;
+  padding: 18px;
+  display: grid;
+  gap: 10px;
+  background: var(--sheet);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px #1c302417;
+  z-index: 8;
+  border-radius: 6px;
+  animation: previewIn 0.2s ease-out;
+}
+.farmDrop section a,
+.farmDrop section button {
+  font-size: 14px;
+  text-align: left;
+}
+.farmMain {
+  padding: clamp(20px, 2.6vw, 44px) clamp(18px, 3.2vw, 58px) 100px;
+  max-width: 1670px;
+  margin: auto;
+}
+.farmMain h1 {
+  font-size: clamp(42px, 4vw, 72px);
+  letter-spacing: -0.025em;
+}
+.farmMain h2,
+.filterDialog h2,
+.farmPanel h2 {
+  font-size: clamp(29px, 2.5vw, 43px);
+  letter-spacing: -0.02em;
+}
+.farmMain h3 {
+  font-size: 26px;
+}
+.farmMain p,
+.farmMain small,
+.farmMain dt {
+  color: var(--mute);
+}
+.farmMain small {
+  font-size: 12px;
+}
+.farmMain p {
+  font-size: 14px;
+}
+.farmMain label:not(.marketSearch):not(.farmCheck),
+.filterDialog label:not(.farmCheck) {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.farmMain :is(input:not([type="checkbox"]), select, textarea),
+.filterDialog :is(input:not([type="checkbox"]), select) {
+  border: 1px solid #c7cfbf;
+  border-radius: 5px;
+  padding: 9px 11px;
+  background: #fffefb;
+  min-width: 0;
+  color: #213c2a;
+  font: 14px var(--sans);
+  min-height: 40px;
+}
+.farmMain .marketSearch input {
+  padding: 2px;
+  border: none;
+  background: transparent;
+}
+.farmMain form {
+  display: grid;
+  gap: 15px;
+}
+.farmMain .globalSearch {
+  display: flex;
+}
+.farmMain .btn,
+.filterDialog .btn {
+  width: fit-content;
+}
+.farmActions {
+  flex-wrap: wrap;
+}
+.farmHeading,
+.farmSectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.farmHeading {
+  margin: 8px 0 23px;
+}
+.farmHeading p {
+  margin-top: 10px;
+}
+.farmSectionHead {
+  margin: 29px 0 12px;
+}
+.farmSectionHead a,
+.backLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+}
+.dashHero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #273d2c url("/images/harvest-light.webp") 70% 55% / cover;
+  color: white;
+  isolation: isolate;
+  padding: clamp(26px, 3.1vw, 55px);
+}
+.dashHero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #1a3024ec, #243627ba 43%, #2833220a 86%);
+}
+.dashHero .kicker {
+  color: #edd8a3;
+}
+.dashHero h1 {
+  max-width: 70%;
+  overflow-wrap: anywhere;
+}
+.dashHero p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #faf5e6;
+  margin: 12px 0 20px;
+}
+.dashHero .btn {
+  display: inline-flex;
+  background: #ead19b;
+  min-height: 41px;
+  padding: 10px 15px;
+}
+.dashHero small {
+  display: block;
+  color: white;
+  margin-top: 8px;
+}
+.farmMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 20px 0 29px;
+  background: var(--sheet);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.farmMetrics > div {
+  position: relative;
+  padding: 17px 18px;
+  display: grid;
+}
+.farmMetrics > div + div {
+  border-left: 1px solid var(--border);
+}
+.farmMetrics svg {
+  position: absolute;
+  right: 15px;
+  top: 16px;
+  color: #778565;
+}
+.farmMetrics b {
+  font: clamp(30px, 2.7vw, 44px) var(--serif);
+}
+.farmMetrics small {
+  margin-top: 3px;
+}
+.sectionNote {
+  margin: -4px 0 17px;
+}
+.machineGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.machine {
+  background: var(--sheet);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  border-radius: 6px;
+  min-width: 0;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+  animation: reveal 0.32s backwards;
+}
+.machine:nth-child(3n + 2) {
+  animation-delay: 35ms;
+}
+.machine:nth-child(3n + 3) {
+  animation-delay: 65ms;
+}
+.machine:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #14271912;
+}
+.machinePic,
+.galleryMain {
+  position: relative;
+}
+.farmPhoto {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #e5e8dc;
+}
+.farmPhoto img {
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-field);
+}
+.machinePic .farmPhoto {
+  aspect-ratio: 1.83;
+}
+.machine:hover .machinePic img {
+  transform: scale(1.035);
+}
+.machineTag {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  background: #faf9f1ed;
+  border-radius: 3px;
+  pointer-events: none;
+}
+.selectItem,
+.roundLink,
+.resultBar > a {
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--sheet);
+  width: 35px;
+  height: 35px;
+  display: inline-grid;
+  place-items: center;
+  color: #344c36;
+}
+.machinePic > .selectItem {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.selectItem.chosen {
+  background: #e1e9d8;
+  color: #31582e;
+  border-color: #9db08e;
+}
+.machineText {
+  padding: 15px;
+}
+.machineMeta {
+  justify-content: space-between;
+  font-size: 11px;
+  color: #52634b;
+}
+.machineText h3 {
+  margin: 6px 0 3px;
+}
+.machineText p {
+  margin: 8px 0 2px;
+  font-size: 13px;
+}
+.machineFoot {
+  border-top: 1px solid var(--border);
+  padding-top: 11px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.machineFoot > span {
+  margin-right: auto;
+}
+.machineFoot b {
+  font-size: 18px;
+  color: var(--green);
+}
+.fallback {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  color: #627659;
+  gap: 6px;
+}
+.farmEmpty,
+.farmPanel,
+.activityRow,
+.bookingBox {
+  padding: 20px;
+  border: 1px solid var(--border);
+  background: var(--sheet);
+  border-radius: 5px;
+  margin: 12px 0;
+}
+.farmEmpty p,
+.farmPanel p {
+  margin: 7px 0;
+}
+.farmPanel form {
+  margin-top: 15px;
+}
+.dashColumns,
+.bookingDetail {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 22px;
+}
+.minorTitle {
+  font: 600 12px var(--sans) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 15px 0 6px;
+}
+.bookingLine {
+  padding: 12px 0;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+.bookingLine > .farmPhoto {
+  width: 60px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+.bookingLine > div {
+  flex: 1;
+}
+.bookingLine small,
+.noticeLine small,
+.activityRow small,
+.bookingBox small,
+.compareScroll small {
+  display: block;
+}
+.bookingLine strong {
+  font-size: 14px;
+}
+.statusPill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  background: #e5e8e1;
+  border-radius: 15px;
+  padding: 4px 9px;
+}
+.statusPill.pending {
+  background: #f4e5b9;
+  color: #694817;
+}
+.statusPill.active,
+.statusPill.accepted {
+  background: #dcead6;
+  color: #345535;
+}
+.noticeLine {
+  display: block;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 14px;
+}
+.farmBtn,
+.pagination a,
+.farmTabs a,
+.farmTabs button {
+  min-height: 39px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--sheet);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.farmBtn:hover,
+.pagination a:hover {
+  background: #eaf0e4;
+}
+.marketSearch {
+  background: var(--sheet);
+  flex: 1;
+}
+.marketBar {
+  gap: 12px;
+}
+.farmTabs,
+.chips {
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 15px 0;
+}
+.farmTabs .selected {
+  background: var(--green);
+  color: white;
+}
+.chips a {
+  font-size: 12px;
+  background: #e8ecdf;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.resultBar {
+  margin: 18px 0;
+}
+.resultBar strong {
+  margin-right: auto;
+  font-size: 14px;
+}
+.resultBar a[aria-pressed="true"] {
+  background: #dce7d6;
+}
+.listView {
+  grid-template-columns: 1fr;
+}
+.listView .machine {
+  display: grid;
+  grid-template-columns: minmax(120px, 26%) 1fr;
+}
+.listView .machinePic .farmPhoto {
+  height: 100%;
+}
+.pagination {
+  justify-content: center;
+  margin-top: 22px;
+  font-size: 14px;
+}
+.farmFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.farmCheck {
+  font-size: 14px;
+  padding: 9px 0;
+  min-height: 42px;
+}
+.filterDialog {
+  width: min(540px, 94vw);
+}
+.filterDialog .farmSectionHead {
+  margin: 0 0 20px;
+}
+.filterDialog form {
+  display: grid;
+  gap: 8px;
+}
+.compareTray,
+.farmToast {
+  position: fixed;
+  z-index: 12;
+  bottom: 22px;
+  left: calc(50% + 80px);
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  background: var(--green);
+  color: white;
+  border-radius: 7px;
+  box-shadow: 0 4px 24px #17281831;
+  font-size: 14px;
+  white-space: nowrap;
+  animation: backdropIn 0.24s ease-out;
+}
+.compareTray b {
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #ffffff22;
+}
+.farmToast {
+  bottom: 76px;
+  max-width: 90vw;
+  white-space: normal;
+  background: #313c30;
+}
+.detailLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(295px, 0.88fr);
+  gap: 25px;
+}
+.galleryMain,
+.galleryMain .farmPhoto {
+  width: 100%;
+}
+.galleryMain .farmPhoto {
+  aspect-ratio: 1.68;
+  border-radius: 5px;
+}
+.galleryMain > svg {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: white;
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 4px;
+}
+.thumbs button {
+  width: 69px;
+  margin-top: 7px;
+  border: 2px solid transparent;
+}
+.thumbs button[aria-pressed="true"] {
+  border-color: var(--green);
+}
+.thumbs .farmPhoto {
+  height: 45px;
+}
+.galleryModal .farmPhoto {
+  aspect-ratio: 1.3;
+}
+.galleryModal .farmActions {
+  justify-content: space-between;
+  padding-top: 12px;
+}
+.rentalPanel {
+  align-self: start;
+  background: var(--sheet);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 19px;
+  display: grid;
+  gap: 12px;
+}
+.rate {
+  font-size: 22px;
+}
+.rentalPanel h2 {
+  font-size: 32px;
+}
+.calendar {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 9px;
+}
+.monthNav {
+  justify-content: space-between;
+  font-size: 13px;
+}
+.monthNav button,
+.days button {
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 2px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+.days small {
+  padding: 4px;
+}
+.days button:disabled {
+  color: #8d9388;
+  background: #efefe9;
+  text-decoration: line-through;
+}
+.days button.blocked,
+.calLegend span:nth-child(2):before {
+  background: #e6d9be;
+}
+.days button.reserved,
+.calLegend span:nth-child(3):before {
+  background: #d6dce5;
+}
+.days button[aria-pressed="true"],
+.calLegend span:nth-child(4):before {
+  background: var(--green);
+  color: white;
+}
+.calLegend {
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 9px;
+  margin-top: 8px;
+}
+.calLegend span:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 3px;
+  border: 1px solid #b2b8a9;
+}
+.priceLines,
+.specList {
+  margin: 12px 0;
+}
+.priceLines > div,
+.specList > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.priceLines .total {
+  border-top: 1px solid var(--border);
+  font-weight: 600;
+  margin-top: 5px;
+  padding-top: 10px;
+}
+.specList > div {
+  border-bottom: 1px solid var(--border);
+}
+.specList dd {
+  text-align: right;
+}
+.verified {
+  display: inline-flex;
+  color: #456940;
+  font-size: 12px;
+}
+.distribution {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  margin: 12px 0;
+}
+.reviewLine {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+.compareDates {
+  max-width: 450px;
+  margin: 15px 0;
+}
+.compareScroll {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+.compareScroll table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--sheet);
+}
+.compareScroll td,
+.compareScroll th {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  min-width: 130px;
+}
+.compareScroll th {
+  background: #eef1e6;
+}
+.compareScroll .farmPhoto {
+  height: 95px;
+  margin-bottom: 9px;
+}
+.best {
+  font-weight: 600;
+  color: #355e2f;
+  background: #e1ead6;
+  padding: 3px;
+}
+.bookingBox > div,
+.activityRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.bookingBox > div {
+  padding-top: 9px;
+}
+.bookingDetail .farmPhoto {
+  aspect-ratio: 1.75;
+  margin-bottom: 18px;
+}
+.profileForm {
+  max-width: 820px;
+}
+.profileForm .farmSectionHead {
+  margin: 0;
+}
+.activityRow.unread {
+  border-left: 3px solid #577f48;
+}
+.mobileDemo,
+.mobileToggle,
+.mobileBook {
+  display: none;
+}
+.farmLoading {
+  max-width: 1000px;
+  margin: 12vh auto;
+  padding: 24px;
+}
+.farmLoading div {
+  height: 70px;
+  background: #e7eadf;
+  margin: 12px 0;
+  border-radius: 5px;
+  animation: backdropIn 0.45s;
+}
+.mobileFarmNav nav a {
+  font-size: 16px;
+}
+.mobileFarmNav {
+  margin: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(310px, 85vw);
+}
+.mobileFarmNav .closeNav {
+  float: right;
+}
+.mobileFarmNav nav {
+  margin-block: 25px;
+}
+@media (min-width: 1500px) {
+  .farmApp {
+    grid-template-columns: 255px minmax(0, 1fr);
+  }
+}
+@media (max-width: 1140px) {
+  .farmApp {
+    grid-template-columns: 195px minmax(0, 1fr);
+  }
+  .farmSide {
+    padding: 22px 9px;
+  }
+  .farmTop {
+    gap: 14px;
+  }
+  .machineGrid {
+    gap: 12px;
+  }
+  .machineText {
+    padding: 11px;
+  }
+  .dashColumns {
+    grid-template-columns: 1fr;
+  }
+  .detailLayout {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+    gap: 15px;
+  }
+  .farmMetrics > div {
+    padding: 15px 10px;
+  }
+  .farmMetrics svg {
+    width: 15px;
+    right: 8px;
+    top: 9px;
+  }
+}
+@media (max-width: 900px) {
+  .farmApp,
+  .farmApp.narrow {
+    display: block;
+  }
+  .farmSide {
+    display: none;
+  }
+  .mobileToggle {
+    display: grid;
+    place-items: center;
+    min-width: 38px;
+  }
+  .mobileDemo {
+    display: block;
+    color: #536446;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+  .farmTop {
+    height: 60px;
+  }
+  .farmMain {
+    padding: 18px 4% 95px;
+  }
+  .compareTray,
+  .farmToast {
+    left: 50%;
+  }
+  .machineGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .machineGrid.listView {
+    grid-template-columns: 1fr;
+  }
+  .detailLayout {
+    grid-template-columns: minmax(0, 1fr) minmax(275px, 0.8fr);
+  }
+}
+@media (max-width: 650px) {
+  .farmTop {
+    padding: 0 12px;
+    gap: 10px;
+  }
+  .farmTop .locationLink,
+  .langLink {
+    display: none;
+  }
+  .globalSearch {
+    flex: 1;
+    width: auto;
+  }
+  .farmMain {
+    padding-inline: 15px;
+  }
+  .farmHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .farmHeading h1,
+  .dashHero h1 {
+    font-size: 42px;
+  }
+  .dashHero {
+    padding: 24px 18px;
+    background-position: 70% center;
+  }
+  .dashHero h1 {
+    max-width: 88%;
+  }
+  .farmMetrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .farmMetrics > div {
+    padding: 13px;
+  }
+  .farmMetrics > div:nth-child(3) {
+    border-left: 0;
+  }
+  .farmMetrics > div:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+  .machineGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .machinePic .farmPhoto {
+    aspect-ratio: 2;
+  }
+  .machineText {
+    padding: 16px;
+  }
+  .farmSectionHead {
+    align-items: baseline;
+  }
+  .farmSectionHead a {
+    font-size: 12px;
+  }
+  .farmTabs {
+    gap: 6px;
+  }
+  .farmTabs button,
+  .farmTabs a {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  .detailLayout,
+  .bookingDetail {
+    display: block;
+  }
+  .mobileBook {
+    display: inline-flex;
+    margin-top: 13px;
+  }
+  .rentalPanel {
+    margin-top: 24px;
+  }
+  .farmFields {
+    gap: 10px;
+  }
+  .farmFields > * {
+    min-width: 0;
+  }
+  .bookingBox > div {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .bookingBox small,
+  .farmHeading p {
+    overflow-wrap: anywhere;
+  }
+  .bookingLine {
+    flex-wrap: wrap;
+  }
+  .listView .machine {
+    grid-template-columns: 29% 1fr;
+  }
+  .listView .machineTag {
+    display: none;
+  }
+  .listView .machinePic > .selectItem {
+    right: 4px;
+    top: 5px;
+  }
+  .resultBar {
+    gap: 5px;
+  }
+  .compareTray,
+  .farmToast {
+    max-width: 96%;
+  }
+  .farmDrop section {
+    right: -10px;
+  }
+  .filterDialog {
+    margin: 0 0 0 auto;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    padding: 20px;
+    animation: previewIn 0.2s ease-out;
+  }
+  .farmMain .distribution {
+    flex-wrap: wrap;
+  }
+  .farmTop .langLink {
+    display: none;
+  }
+  .farmMain .detailLayout > .rentalPanel {
+    scroll-margin-top: 12px;
+  }
+}
+.aiDiscovery {
+  background: var(--sheet);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.aiBanner,
+.aiControls,
+.aiVoiceBar,
+.aiInterpretedHead,
+.aiRecFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.aiBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.aiBanner p {
+  margin-top: 3px;
+  font-size: 13px;
+}
+.aiWorkspace {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.aiInlineLabel {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+}
+.aiListening {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+}
+.aiListening i,
+.aiLoading span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4e7b44;
+  display: inline-block;
+  animation: aiPulse 1s ease-in-out infinite alternate;
+}
+.aiExamples {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+.aiExamplePill,
+.aiChipBtn,
+.aiInfoChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: #f3f5ec;
+}
+.aiExamplePill:hover,
+.aiChipBtn:hover {
+  background: #e5ebd9;
+}
+.aiInfoChip {
+  background: #f5efe0;
+}
+.aiLoading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 12px;
+  margin-top: 10px;
+  border-radius: 5px;
+  background: #edf1e5;
+  font-size: 13px;
+}
+.aiAlert,
+.aiFallback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  margin-top: 10px;
+  border-radius: 5px;
+  background: #f9eed9;
+  border: 1px solid #dcc495;
+  color: #5a3c12;
+  font-size: 13px;
+}
+.aiFallback > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.aiNote {
+  padding: 9px 12px;
+  margin-top: 10px;
+  border-radius: 5px;
+  background: #f4f5ed;
+  font-size: 13px;
+}
+.aiInterpreted,
+.aiAssistResults {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.aiRecGrid {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+.aiRecCard {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 14px;
+  background: #fffefb;
+}
+.aiRecHead {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+.aiRecHead .farmPhoto {
+  height: 56px;
+  border-radius: 4px;
+}
+.aiRecPrice {
+  text-align: right;
+}
+.aiRecPrice b {
+  font-size: 17px;
+  color: var(--green);
+}
+.aiRecReason {
+  margin: 10px 0 6px;
+  color: #202c23;
+}
+.aiRelaxed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.aiRelaxed span {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #f4e5b9;
+  color: #694817;
+}
+@keyframes aiPulse {
+  from {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+@media (max-width: 650px) {
+  .aiRecHead {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+  .aiRecPrice {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .farmApp *,
+  .farmApp {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

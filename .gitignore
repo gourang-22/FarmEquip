@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+.farm-demo*/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

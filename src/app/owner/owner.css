@@ -1,0 +1,495 @@
+.ownerApp {
+  --sheet: #fffef9;
+  --rule: #d9dacd;
+  background: #f6f5ee;
+}
+.ownerApp .farmSide {
+  padding-top: 20px;
+}
+.ownerApp .farmSide > .brand {
+  margin-bottom: 20px;
+}
+.ownerApp .farmSide nav a {
+  font-size: 13px;
+  padding-block: 9px;
+  min-height: 38px;
+}
+.ownerApp .farmSide nav a small {
+  margin-left: auto;
+  border-radius: 4px;
+  background: #e2e6d8;
+  padding: 0 5px;
+}
+.ownerLabel {
+  font: 600 10px var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #69755f;
+  margin: 8px 13px 12px;
+}
+.narrow .ownerLabel,
+.narrow .farmSide nav a small {
+  display: none;
+}
+.deskTitle {
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ownerDemo,
+.ownerHero p,
+.chartTools,
+.wizardControls,
+.ownerFilters,
+.recordMeta,
+.fleetPulse > a,
+.ownerIntro,
+.ownerHero .btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ownerDemo {
+  font-size: 12px;
+  background: #e7ecde;
+  color: #445a3e;
+  padding: 5px 9px;
+  border-radius: 4px;
+}
+.ownerHero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #e9e3d4;
+  border-radius: 6px;
+  padding: clamp(24px, 2.6vw, 44px);
+}
+.ownerHero:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 35%;
+  background: url("/images/field.webp") 78% 54% / cover;
+  mask-image: linear-gradient(90deg, transparent, #000 42%);
+  z-index: -1;
+}
+.ownerHero h1 {
+  max-width: 67%;
+}
+.ownerHero p {
+  margin: 10px 0 16px;
+  color: #374336;
+}
+.ownerHero .btn {
+  background: #28422f;
+  color: white;
+}
+.ownerIntro {
+  margin: 15px 0;
+}
+.ownerMetrics b {
+  animation: previewIn 0.25s ease-out;
+}
+.ownerChartLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(210px, 0.72fr);
+  gap: 17px;
+}
+.chartPanel,
+.fleetPulse,
+.ownerCalendar,
+.wizardPreview {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: clamp(16px, 1.7vw, 28px);
+  min-width: 0;
+}
+.chartHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.chartTools {
+  gap: 5px;
+}
+.ownerMain .chartTools select {
+  font-size: 12px;
+  max-width: 155px;
+  min-height: 34px;
+  padding: 5px 7px;
+}
+.trend {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+.trend polyline {
+  transition: points 0.2s;
+}
+.chartAxis,
+.chartData div,
+.summaryStrip,
+.barRow,
+.fleetPulse > div:not(.kicker) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.chartAxis,
+.chartData {
+  color: #586650;
+  font-size: 12px;
+}
+.chartData {
+  margin-top: 12px;
+  max-height: 180px;
+  overflow: auto;
+}
+.chartData summary {
+  cursor: pointer;
+}
+.chartData div {
+  padding: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+.fleetPulse {
+  background: #233d2f;
+  color: #fbf8e9;
+}
+.fleetPulse .kicker {
+  color: #e7d294;
+}
+.fleetPulse > div:not(.kicker) {
+  border-bottom: 1px solid #516556;
+  padding: 10px 0;
+  font-size: 13px;
+}
+.fleetPulse b {
+  font: 32px var(--serif);
+  color: #efd89e;
+}
+.fleetPulse > a {
+  margin-top: 14px;
+  font-size: 12px;
+}
+.ownerColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.ownerColumns .farmPanel > .farmSectionHead,
+.farmPanel > .farmSectionHead:first-child {
+  margin-top: 0;
+}
+.ownerColumns .farmPanel {
+  margin: 14px 0 0;
+}
+.ownerMain .machinePic {
+  display: block;
+}
+.ownerMain .machineFoot .textbtn {
+  margin-left: auto;
+}
+.ownerFilters {
+  align-items: end;
+  flex-wrap: wrap;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  padding: 14px;
+  border-radius: 5px;
+  margin: 15px 0;
+}
+.ownerFilters label {
+  flex: 1 1 130px;
+  min-width: 0;
+}
+.ownerMain .ownerFilters select {
+  width: 100%;
+}
+.recordList article {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 9px;
+}
+.recordList .bookingLine {
+  border: none;
+}
+.recordMeta {
+  justify-content: space-between;
+  font-size: 12px;
+}
+.operPhoto {
+  aspect-ratio: 2.35;
+  border-radius: 3px;
+}
+.decisionBox {
+  padding: 15px;
+  background: #eef0e4;
+  border-left: 2px solid #718e62;
+  margin-top: 18px;
+}
+.ownerMain .farmActions {
+  gap: 8px;
+}
+.summaryStrip {
+  margin: 16px 0;
+  flex-wrap: wrap;
+  background: #e9edde;
+  padding: 20px;
+  border-radius: 5px;
+}
+.summaryStrip b {
+  display: block;
+  font: 32px var(--serif);
+}
+.barRow {
+  position: relative;
+  flex-wrap: wrap;
+  padding: 7px 0 10px;
+  margin-bottom: 9px;
+  font-size: 13px;
+}
+.barRow i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: #829475;
+  transition: width 0.3s;
+}
+.ownerTable {
+  overflow: auto;
+}
+.ownerTable table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--sheet);
+  font-size: 13px;
+}
+.ownerTable :is(td, th) {
+  text-align: left;
+  padding: 11px;
+  border-bottom: 1px solid var(--rule);
+}
+.ownerMain .wizardSteps {
+  display: flex;
+  overflow-x: auto;
+  gap: 5px;
+  margin: 18px 0;
+}
+.wizardSteps button {
+  flex: 1;
+  border-bottom: 2px solid var(--rule);
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 8px;
+}
+.wizardSteps button[aria-current] {
+  border-color: #54734e;
+  color: #2a492e;
+  font-weight: 600;
+}
+.wizardSteps button:disabled {
+  opacity: 0.75;
+}
+.wizard {
+  max-width: 960px;
+}
+.wizardStep {
+  display: grid;
+  gap: 15px;
+  animation: previewIn 0.25s ease-out;
+}
+.wizardControls {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  justify-content: end;
+}
+.wizardControls > button:first-child {
+  margin-right: auto;
+}
+.fullField {
+  grid-column: 1/-1;
+}
+.photoDrop {
+  border: 1px dashed #8c9982;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 20px;
+  background: #f3f4eb;
+}
+.photoDrop input {
+  max-width: 100%;
+}
+.uploadGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.uploadGrid .farmPhoto {
+  aspect-ratio: 1.5;
+}
+.uploadGrid button {
+  font-size: 12px;
+}
+.wizardPreview .farmPhoto {
+  aspect-ratio: 2.45;
+  margin-bottom: 17px;
+}
+.managePanel {
+  display: grid;
+  gap: 14px;
+}
+.ownerCalendar {
+  margin: 16px 0;
+}
+.weekGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 12px;
+}
+.weekGrid > small {
+  text-align: center;
+  padding: 5px;
+}
+.weekGrid > button {
+  min-height: 69px;
+  background: #f6f6ed;
+  border: 1px solid #dcdfd1;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 3px;
+  padding: 6px;
+  font-size: 12px;
+  transition: background 0.16s;
+}
+.weekGrid button[aria-pressed="true"] {
+  outline: 2px solid #526c49;
+}
+.calState {
+  background: #e1e9d7;
+  color: #365039 !important;
+  padding: 1px 4px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 10px !important;
+}
+.calState.maintenance,
+.calState.owner-block,
+.calState.offline {
+  background: #f0dfbc;
+  color: #6c512a !important;
+}
+.calState.reserved,
+.calState.rented {
+  background: #dce4ec;
+  color: #3c5365 !important;
+}
+.ownerMain label > select {
+  width: 100%;
+}
+.ownerMain .sectionNote {
+  margin-top: 12px;
+}
+.ownerMain .farmPanel textarea {
+  max-width: 100%;
+}
+@media (max-width: 1100px) {
+  .ownerChartLayout {
+    grid-template-columns: 1.5fr 0.8fr;
+  }
+  .ownerColumns {
+    gap: 12px;
+  }
+  .ownerMetrics b {
+    font-size: 31px;
+  }
+}
+@media (max-width: 700px) {
+  .ownerColumns,
+  .ownerChartLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ownerHero:before {
+    inset: 0 0 0 25%;
+    opacity: 0.48;
+  }
+  .ownerHero h1 {
+    max-width: 100%;
+  }
+  .ownerHero p {
+    font-size: 12px;
+  }
+  .ownerIntro {
+    font-size: 13px !important;
+  }
+  .chartAxis {
+    flex-wrap: wrap;
+  }
+  .ownerChartLayout .fleetPulse {
+    padding: 18px;
+  }
+  .fleetPulse > div:not(.kicker) {
+    padding: 6px 0;
+  }
+  .weekGrid {
+    gap: 2px;
+  }
+  .weekGrid > button {
+    padding: 3px;
+    min-height: 52px;
+  }
+  .weekGrid .calState {
+    font-size: 8px !important;
+    padding: 0;
+  }
+  .ownerCalendar {
+    padding: 8px;
+  }
+  .ownerMain .farmHeading p,
+  .recordMeta small {
+    overflow-wrap: anywhere;
+  }
+  .recordMeta {
+    align-items: start;
+    flex-direction: column;
+  }
+  .uploadGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ownerMain .farmFields {
+    grid-template-columns: 1fr;
+  }
+  .chartTools {
+    flex-wrap: wrap;
+  }
+  .deskTitle {
+    font-size: 12px;
+  }
+  .wizardControls {
+    flex-wrap: wrap;
+  }
+  .ownerFilters {
+    gap: 9px;
+  }
+  .ownerFilters label {
+    flex-basis: 44%;
+  }
+  .ownerMain .bookingLine > div {
+    min-width: 140px;
+  }
+  .ownerMain .summaryStrip > div {
+    min-width: 120px;
+  }
+  .ownerTable th {
+    min-width: 85px;
+  }
+}
