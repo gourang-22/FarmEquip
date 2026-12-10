@@ -77,22 +77,41 @@ export function translateEvent(t: Messages, event: string): string {
   return event;
 }
 
+const shortMonths: Record<Locale, readonly string[]> = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  hi: ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सित", "अक्टू", "नव", "दिस"],
+  mr: ["जाने", "फेब्रु", "मार्च", "एप्रि", "मे", "जून", "जुलै", "ऑग", "सप्टें", "ऑक्टो", "नोव्हें", "डिसें"],
+};
+
+const longMonths: Record<Locale, readonly string[]> = {
+  en: [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ],
+  hi: [
+    "जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून",
+    "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर",
+  ],
+  mr: [
+    "जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून",
+    "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर",
+  ],
+};
+
 export function formatDateForLocale(day: string, locale: Locale): string {
-  return new Intl.DateTimeFormat(intlLocale(locale), {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(day.slice(0, 10) + "T12:00:00Z"));
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(day);
+  if (!m) return day;
+  const monthIdx = Number(m[2]) - 1;
+  const month = shortMonths[locale][monthIdx];
+  if (!month) return day;
+  return `${Number(m[3])} ${month} ${m[1]}`;
 }
 
 export function formatMonthForLocale(month: string, locale: Locale): string {
-  return new Date(month + "-01T12:00:00Z").toLocaleDateString(
-    intlLocale(locale),
-    {
-      month: "long",
-      year: "numeric",
-      timeZone: "UTC",
-    },
-  );
+  const m = /^(\d{4})-(\d{2})/.exec(month);
+  if (!m) return month;
+  const monthIdx = Number(m[2]) - 1;
+  const label = longMonths[locale][monthIdx];
+  if (!label) return month;
+  return `${label} ${m[1]}`;
 }

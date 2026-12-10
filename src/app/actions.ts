@@ -1,7 +1,6 @@
 "use server";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
 import { database } from "@/lib/supabase";
 import {
   roleSchema,
@@ -59,7 +58,6 @@ export async function setLanguage(nextLocale: string) {
   } catch {
     /* Cookie remains updated even if background profile sync is unavailable. */
   }
-  revalidatePath("/", "layout");
 }
 
 function localizedValidationMessage(

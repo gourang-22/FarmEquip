@@ -65,7 +65,7 @@ export async function generateStructuredJson<T>({
   zodSchema,
   timeoutMs = 9000,
   temperature = 0,
-  maxOutputTokens = 1024,
+  maxOutputTokens = 1536,
   fetchImpl = fetch,
 }: {
   system: string;

@@ -52,12 +52,21 @@ export const aiRequestSchema = z.discriminatedUnion("mode", [
 
 export type AiRequest = z.infer<typeof aiRequestSchema>;
 
+const boundedText = (maxLen: number) =>
+  z
+    .string()
+    .trim()
+    .transform((v) => v.slice(0, maxLen));
+
+const uuidPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export const nlSearchExtractionSchema = z.object({
-  q: z.string().max(80).nullable(),
+  q: boundedText(80).nullable(),
   category: z.enum(categorySlugs).nullable(),
-  task: z.string().max(120).nullable(),
+  task: boundedText(120).nullable(),
   acreage: z.number().positive().max(10_000).nullable(),
-  location: z.string().max(80).nullable(),
+  location: boundedText(80).nullable(),
   min: z.number().nonnegative().max(1_000_000).nullable(),
   max: z.number().positive().max(1_000_000).nullable(),
   start: dateString.nullable(),
@@ -66,16 +75,31 @@ export const nlSearchExtractionSchema = z.object({
   delivery: z.literal("yes").nullable(),
   operator: z.literal("yes").nullable(),
   detectedLanguage: z.enum(["en", "hi", "mr", "mixed"]),
-  summary: z.string().min(1).max(200),
+  summary: z
+    .string()
+    .trim()
+    .min(1)
+    .transform((v) => v.slice(0, 260)),
 });
 
 export type NlSearchExtraction = z.infer<typeof nlSearchExtractionSchema>;
 
 export const assistPlanSchema = z.object({
-  categories: z.array(z.enum(categorySlugs)).min(1).max(2),
-  keywords: z.array(z.string().trim().min(1).max(40)).max(3),
-  missingInfo: z.array(z.string().trim().min(1).max(160)).max(3),
-  reasoning: z.string().trim().min(1).max(220),
+  categories: z
+    .array(z.enum(categorySlugs))
+    .min(1)
+    .transform((arr) => arr.slice(0, 2)),
+  keywords: z
+    .array(z.string().trim().min(1))
+    .transform((arr) => arr.slice(0, 3).map((s) => s.slice(0, 40))),
+  missingInfo: z
+    .array(z.string().trim().min(1))
+    .transform((arr) => arr.slice(0, 3).map((s) => s.slice(0, 200))),
+  reasoning: z
+    .string()
+    .trim()
+    .min(1)
+    .transform((v) => v.slice(0, 360)),
 });
 
 export type AssistPlan = z.infer<typeof assistPlanSchema>;
@@ -84,20 +108,30 @@ export const assistMatchSchema = z.object({
   recommendations: z
     .array(
       z.object({
-        id: z.string().uuid(),
-        reason: z.string().trim().min(5).max(260),
+        id: z.string().trim().min(1),
+        reason: z
+          .string()
+          .trim()
+          .min(5)
+          .transform((v) => v.slice(0, 360)),
       }),
     )
-    .max(3),
+    .transform((arr) => arr.filter((x) => uuidPattern.test(x.id)).slice(0, 3)),
   alternatives: z
     .array(
       z.object({
-        id: z.string().uuid(),
-        reason: z.string().trim().min(5).max(260),
+        id: z.string().trim().min(1),
+        reason: z
+          .string()
+          .trim()
+          .min(5)
+          .transform((v) => v.slice(0, 360)),
       }),
     )
-    .max(3),
-  missingInfo: z.array(z.string().trim().min(1).max(160)).max(3),
+    .transform((arr) => arr.filter((x) => uuidPattern.test(x.id)).slice(0, 3)),
+  missingInfo: z
+    .array(z.string().trim().min(1))
+    .transform((arr) => arr.slice(0, 3).map((s) => s.slice(0, 200))),
 });
 
 export type AssistMatch = z.infer<typeof assistMatchSchema>;

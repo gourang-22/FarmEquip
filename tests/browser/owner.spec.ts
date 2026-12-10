@@ -24,6 +24,9 @@ test("owner publishes equipment and completes a shared rental", async ({
   await field("Drive").fill("4WD");
   await field("Fuel type").fill("Diesel");
   await next();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Photographs" }),
+  ).toBeVisible({ timeout: 15000 });
   await page.reload();
   await field("Upload equipment photos").setInputFiles(
     "public/images/tractors.webp",
