@@ -1,6 +1,14 @@
 # FarmEquip
 
+[![Launch Live Demo](https://img.shields.io/badge/Launch_Live_Demo-Vercel-2F5233?style=for-the-badge&logo=vercel&logoColor=white)](https://farm-equip-478z.vercel.app/login)
+[![Live Website](https://img.shields.io/badge/Live_Website-farm--equip--478z.vercel.app-1E3A2F?style=for-the-badge)](https://farm-equip-478z.vercel.app)
+[![Hackathon](https://img.shields.io/badge/PromptWars_%C3%97_7Blocks-Hackathon_Submission-B85D19?style=for-the-badge)](#acknowledgments)
+[![Languages](https://img.shields.io/badge/Languages-EN_%7C_HI_%7C_MR-4B694D?style=for-the-badge)](#multilingual--voice-search-capabilities)
+
 **Share Equipment. Empower Farmers.**
+
+> **Live Deployment:** **[https://farm-equip-478z.vercel.app](https://farm-equip-478z.vercel.app)**  
+> **For Hackathon Judges — No Account Required:** Explore both the **Farmer Portal** and **Equipment Owner Portal** immediately with pre-populated listings, bookings, notifications, and analytics directly from **[https://farm-equip-478z.vercel.app/login](https://farm-equip-478z.vercel.app/login)** (no sign-up or email verification needed).
 
 FarmEquip is a community agricultural equipment rental marketplace that connects smallholder farmers needing seasonal machinery with local equipment owners looking to share idle assets, manage bookings transparently, and earn reliable rental income.
 
@@ -183,12 +191,13 @@ FarmEquip pairs illustrative preview metrics on the public landing page (*"Illus
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Framework & UI** | Next.js 16 (`App Router`, webpack build/dev), React 19, TypeScript 5.9, Tailwind CSS v4, Motion (`motion/react`), Lucide React, Fontsource (`DM Sans`, `Instrument Serif`) |
-| **Validation & Media** | Zod 4, Sharp (WebP conversion & image sanitization) |
-| **Backend & Database** | Supabase Auth & SSR (`@supabase/ssr`, `@supabase/supabase-js`), PostgreSQL (versioned SQL migrations + RLS + RPCs), Supabase Storage (`equipment-images` bucket) |
-| **Isolated Demo Runtime** | Embedded `@electric-sql/pglite` (`demo/*.sql` + session-scoped HMAC cookies) & optional `postgres` connection (`FARMEQUIP_DEMO_DATABASE_URL`) |
-| **AI Discovery** | Google Gemini API (`GEMINI_MODEL=gemini-3.5-flash-lite`, structured JSON output) + browser `SpeechRecognition` |
-| **Testing** | Node `tsx --test` with PGlite SQL test harness, Playwright (`@playwright/test` / Chrome) |
+| **Full-Stack Framework** | **Next.js 16** (`App Router` frontend & backend: SSR, Server Actions, Route Handlers), React 19, TypeScript 5.9, Tailwind CSS v4, Motion (`motion/react`), Lucide React, Fontsource (`DM Sans`, `Instrument Serif`) |
+| **Production Hosting** | **Vercel** (serverless Next.js runtime & CDN hosting at [farm-equip-478z.vercel.app](https://farm-equip-478z.vercel.app)) |
+| **Authentication & Production DB** | **Supabase** (`@supabase/ssr`, `@supabase/supabase-js`) — Auth, PostgreSQL database with versioned SQL migrations, RLS, `security definer` RPCs, and `equipment-images` Storage bucket |
+| **Isolated Demo Database** | **Neon PostgreSQL** (`FARMEQUIP_DEMO_DATABASE_URL` in production for isolated signed-cookie demo workspaces) + embedded `@electric-sql/pglite` (`demo/*.sql`) for zero-config local development |
+| **AI Discovery & Voice** | **Google Gemini** (`GEMINI_MODEL=gemini-3.5-flash-lite`, structured JSON outputs with Zod 4 validation) + browser `SpeechRecognition` (`en-IN`, `hi-IN`, `mr-IN`) |
+| **Validation & Image Processing** | Zod 4, Sharp (`1400 px` WebP re-encoding & metadata stripping) |
+| **Automated Testing** | **Playwright** (`@playwright/test` + Chrome E2E suite) & Node `tsx --test` SQL/unit suite |
 
 ---
 
@@ -196,20 +205,20 @@ FarmEquip pairs illustrative preview metrics on the public landing page (*"Illus
 
 ```mermaid
 flowchart LR
-  User["Farmer / Owner Browser"] -->|"SSR Pages & Server Actions"| NextApp["Next.js 16 App Router + Proxy Middleware"]
-  User -->|"Web Speech Voice Transcript"| NextApp
-  NextApp -->|"Cookie / Role Guard"| AuthCheck{"Session Type"}
+  User["Farmer / Owner Browser"] -->|"HTTPS / SSR & Server Actions"| Vercel["Vercel Hosting (Next.js 16 Frontend & Backend)"]
+  User -->|"Web Speech Voice Transcript"| Vercel
+  Vercel -->|"Cookie & Role Guard"| AuthCheck{"Session Mode"}
 
-  AuthCheck -->|"Signed-in User"| Supabase["Supabase Auth + PostgreSQL RPCs (RLS)"]
-  AuthCheck -->|"Signed fe_demo Cookie"| DemoDB["Isolated Demo PostgreSQL (PGlite / External PG)"]
+  AuthCheck -->|"Authenticated User"| Supabase["Supabase (Auth, PostgreSQL RLS/RPCs & Storage)"]
+  AuthCheck -->|"Signed fe_demo Cookie"| Neon["Neon PostgreSQL (Isolated Demo Workspaces)"]
 
-  NextApp -->|"POST /api/farmer/ai (Validated Payload)"| Gemini["Google Gemini API (Structured JSON)"]
-  Gemini -->|"Parsed Filters & Reasons"| NextApp
-  NextApp -->|"Verified Marketplace Lookup"| Supabase
-  NextApp -->|"Verified Demo Lookup"| DemoDB
+  Vercel -->|"POST /api/farmer/ai (Zod Validated)"| Gemini["Google Gemini (Search & Suitability AI)"]
+  Gemini -->|"Structured Filters & Match IDs"| Vercel
+  Vercel -->|"Verified Catalog Query"| Supabase
+  Vercel -->|"Verified Demo Catalog Query"| Neon
 
-  NextApp -->|"POST /api/owner-images (Sharp WebP)"| Storage["Supabase Storage (equipment-images)"]
-  NextApp -->|"POST /api/demo-images (Sharp WebP)"| DemoDB
+  Vercel -->|"POST /api/owner-images (Sharp WebP)"| Supabase
+  Vercel -->|"POST /api/demo-images (Sharp WebP)"| Neon
 ```
 
 ---
@@ -270,28 +279,33 @@ For hosted/serverless deployments (such as Vercel), set `FARMEQUIP_DEMO_DATABASE
 
 ## Demo Account Access
 
-No account registration or email verification is needed to explore the demo:
-1. Open http://localhost:3000/login or http://localhost:3000/register.
-2. At the top of either page under **"Experience FarmEquip — No account required"**, select:
-   - **Explore as Farmer** — enters a private session-scoped demo with 36 synthetic equipment listings across six Maharashtra communities, bookings, saved items, and AI discovery.
-   - **Explore as Equipment Owner** — enters the Baramati sample owner workspace with fleet management, listing wizard, availability calendar, handover/return date simulation, and analytics.
-3. Use **Switch to owner demo** / **Switch to farmer demo** in the sidebar to test live cross-portal booking flows inside the same isolated demo session. Signing out and starting a new demo creates an independent session.
+Judges and visitors can explore the full live application at **[https://farm-equip-478z.vercel.app](https://farm-equip-478z.vercel.app)** (or locally at `http://localhost:3000`) **without creating an account or verifying an email**:
+
+1. Open **[https://farm-equip-478z.vercel.app/login](https://farm-equip-478z.vercel.app/login)** or **[https://farm-equip-478z.vercel.app/register](https://farm-equip-478z.vercel.app/register)**.
+2. At the top of the page under **"Experience FarmEquip — No account required"**, select one of the two instant workspaces:
+   - **Explore as Farmer** — launches a session-isolated demo workspace pre-populated with **36 equipment listings** across six Maharashtra communities, active bookings, saved items, comparison tools, notifications, and Gemini AI search & suitability recommendations.
+   - **Explore as Equipment Owner** — launches the **Nira Farm Services (Baramati)** owner workspace with fleet management, the 7-step listing wizard (including WebP photo upload), availability calendar, incoming rental requests, date-simulated handover/return controls, and completed-booking earnings & utilization analytics.
+3. Click **Switch to owner demo** or **Switch to farmer demo** in the sidebar to test real-time cross-portal workflows (Farmer requests equipment → Owner accepts → Farmer sees `Accepted` status & owner contact details → Owner starts & completes rental → Farmer submits review) inside the same isolated Neon demo session. Signing out and starting a new demo creates an independent workspace.
 
 ---
 
-## Testing & Verification Results
+## Testing & Deployment Status
 
-All automated checks pass on the finalized codebase:
+**Deployment Status:** Live on Vercel ([https://farm-equip-478z.vercel.app](https://farm-equip-478z.vercel.app)) with **zero known critical deployment blockers** (Latest verified code commit: `611ba19`).
 
-| Check | Command | Verified Result |
+| Verification Suite | Scope / Command | Verified Result |
 | :--- | :--- | :--- |
 | Type checking | `npm run typecheck` | **Passed** (`0` TypeScript errors) |
-| Linting | `npm run lint` | **Passed** (`0` ESLint errors/warnings) |
-| Unit & PGlite DB tests | `npm test` | **19 / 19 passed** (validation, HMAC demo cookies, `public.profiles` RLS, farmer & owner PGlite workflows, production owner & storage RLS migrations, AI validation/fallbacks/isolation, `en`/`hi`/`mr` parity & persistence) |
+| Linting | `npm run lint` | **Passed** (`0` ESLint errors) |
+| Unit & SQL tests | `npm test` (`tsx --test tests/*.test.ts`) | **19 / 19 passed** (validation, HMAC demo cookies, `profiles` RLS, farmer & owner PGlite workflows, owner/storage SQL policies, AI validation/fallbacks/isolation, `en`/`hi`/`mr` parity & persistence) |
 | Production build | `npm run build` | **Passed** (`next build --webpack`) |
-| Browser E2E suite | `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e` | **18 / 18 passed** (public site, walkthrough, keyboard & reduced-motion accessibility, phone/tablet/desktop responsive layouts, `/login` & `/register` above-the-fold demo checks, farmer & owner E2E booking lifecycle, multilingual switching & reload persistence) |
+| Local E2E tests | `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e` | **18 / 18 passed** (`41.6s` — landing, walkthrough, accessibility, phone/tablet/desktop responsiveness, demo access, farmer & owner booking lifecycle, HI/MR/EN reload persistence) |
+| Live functionality audit | Headless Chrome end-to-end audit on `https://farm-equip-478z.vercel.app` | **11 / 11 passed** (`0` console errors, `0` React page errors, `0` HTTP `>= 400` responses across public pages, marketplace search/compare, Gemini NL search & suitability assistant, WebP demo upload, full booking lifecycle, HI/MR/EN switch, and mobile overflow) |
+| Live E2E suite | `PLAYWRIGHT_BASE_URL=https://farm-equip-478z.vercel.app npm run test:e2e` | **16 / 18 passed** — the 2 failures (`i18n.spec.ts:102` and `owner.spec.ts:34`) were `5000ms` Playwright assertion timeouts under remote Vercel-to-Neon WAN latency; both exact flows passed in the separate 11/11 live audit |
 
-*Note: Real Supabase email verification flows, live multi-user `equipment-images` uploads, and live browser microphone recognition require manual interactive testing with real accounts on a configured browser/Supabase project.*
+### Remaining Verification Limitations
+- **Real Supabase Email Auth on Vercel URL**: Real user signup confirmation and password-reset email links require manual inbox interaction and configuring `https://farm-equip-478z.vercel.app` + `https://farm-equip-478z.vercel.app/auth/confirm` in Supabase Auth URL Configuration.
+- **Browser Microphone Voice Input**: Interactive microphone capture via the Web Speech API requires manual user permission in a live browser; headless tests verify the control state and text-search fallback.
 
 ---
 
