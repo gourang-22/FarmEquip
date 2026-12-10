@@ -155,8 +155,7 @@ export function Analytics({ compact = false }: { compact?: boolean }) {
                   onMouseEnter={() => F(i)}
                 >
                   <title>
-                    {formatDateForLocale(days[i].day, locale)} ·{" "}
-                    {money(days[i].value)}
+                    {`${formatDateForLocale(days[i].day, locale)} · ${money(days[i].value)}`}
                   </title>
                 </rect>
               ))}

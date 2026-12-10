@@ -76,24 +76,26 @@ export async function demoRpc(
       ? "select public.demo_asset_read($1::uuid) as result"
       : mode === "owner"
         ? action
-          ? "select public.demo_owner_change($1,$2::jsonb) as result"
+          ? "select public.demo_owner_change($1,$2::text::jsonb) as result"
           : "select public.demo_owner_workspace() as result"
         : action
-          ? "select public.farmer_change($1,$2::jsonb) as result"
-          : "select public.demo_farmer_workspace($1::jsonb) as result";
+          ? "select public.farmer_change($1,$2::text::jsonb) as result"
+          : "select public.demo_farmer_workspace($1::text::jsonb) as result";
+  const payload = JSON.stringify(p ?? {});
   const values =
     mode === "asset"
       ? [String(p)]
       : mode === "owner" && !action
         ? []
         : action
-          ? [action, JSON.stringify(p)]
-          : [JSON.stringify(p)];
+          ? [action, payload]
+          : [payload];
   const url = process.env.FARMEQUIP_DEMO_DATABASE_URL;
   if (url) {
     const sql = (runtime.farmRemote ??= postgres(url, {
       max: 3,
       prepare: false,
+      fetch_types: false,
     }));
     return sql.begin(async (tx) => {
       await tx.unsafe(
